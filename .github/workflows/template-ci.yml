@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   template-checks:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout
@@ -37,7 +37,7 @@ jobs:
             texlive-fonts-recommended \
             texlive-latex-extra \
             texlive-xetex
-          python3 -m pip install --break-system-packages -r requirements-audits.txt
+          python3.12 -m pip install --only-binary=PyMuPDF --break-system-packages -r requirements-audits.txt
 
       - name: Prepare CI build copy
         run: |
